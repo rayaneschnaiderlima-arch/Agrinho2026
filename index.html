@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agrinho 2026</title>
+
+  <style>
+    /* ======= CORES E LAYOUT ======= */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0b3d2e, #1f7a4d);
+      color: #fff;
+    }
+
+    header {
+      background-color: #0b3d2e;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #ffb300;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #66ff99;
+      font-weight: normal;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.3);
+      padding: 20px;
+      border-radius: 12px;
+      width: 80%;
+      max-width: 800px;
+    }
+
+    label, input {
+      display: block;
+      margin: 10px 0;
+    }
+
+    input {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      width: 100%;
+    }
+
+    button {
+      background-color: #ff6f00;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #ff8f00;
+    }
+
+    .highlight {
+      background-color: #ffb300;
+      color: #000;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .quiz-button {
+      background-color: #66ff99;
+      color: #000;
+      text-decoration: none;
+      padding: 14px 20px;
+      border-radius: 10px;
+      display: inline-block;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente</h1>
+  <h2>Terra que produz, vida que agradece: um pacto pelo futuro.</h2>
+</header>
+
+<div class="container">
+
+  <!-- INTERAÇÃO COM USUÁRIO -->
+  <div class="card">
+    <label for="nome">Digite seu nome para começar:</label>
+    <input type="text" id="nome" placeholder="Seu nome aqui..." />
+    <button onclick="personalizar()">Entrar no site</button>
+
+    <p id="saudacao"></p>
+  </div>
+
+  <!-- HISTÓRIA -->
+  <div class="card">
+    <h3>História do Agrinho</h3>
+    <p>
+      Em uma fazenda cheia de vida, o Agrinho visitou um lugar especial onde tudo era equilíbrio.
+      Lá existiam plantações verdes e saudáveis, gado leiteiro bem cuidado e animais de corte criados com respeito.
+      Além disso, parte da terra era dedicada ao reflorestamento, garantindo que a natureza continuasse forte.
+    </p>
+
+    <p class="highlight">
+      “O futuro do campo depende do equilíbrio: produzir alimentos, cuidar dos animais e preservar a natureza ao mesmo tempo.”
+    </p>
+
+    <button onclick="mostrarMensagem()">Clique para ver uma mensagem do Agrinho</button>
+    <p id="mensagem"></p>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card">
+    <h3>Teste seus conhecimentos!</h3>
+    <p>Agora que você conheceu a história, participe de um quiz interativo.</p>
+
+    <a class="quiz-button"
+       href="https://wayground.com/join?gc=09160969"
+       target="_blank">
+       Jogar Quiz no Wayground
+    </a>
+  </div>
+
+</div>
+
+<script>
+  // variável para armazenar nome do usuário
+  let usuario = "";
+
+  function personalizar() {
+    usuario = document.getElementById("nome").value;
+
+    if (usuario === "") {
+      document.getElementById("saudacao").innerText = "Digite um nome válido!";
+    } else {
+      document.getElementById("saudacao").innerText =
+        "Olá, " + usuario + "! Seja bem-vindo ao mundo do Agrinho 🌱";
+    }
+  }
+
+  function mostrarMensagem() {
+    document.getElementById("mensagem").innerText =
+      "Agrinho diz: cuidar da terra é cuidar do nosso futuro!";
+  }
+</script>
+
+</body>
+</html>
